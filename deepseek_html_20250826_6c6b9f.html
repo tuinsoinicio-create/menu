@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Menús Digitales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #f9f9f9;
+            --accent-color: #c0392b;
+            --dark-color: #34495e;
+            --light-color: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(45deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .menu-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .menu-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--primary-color);
+        }
+        
+        .menu-info {
+            padding: 20px;
+        }
+        
+        .menu-title {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .menu-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .menu-preview {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .menu-preview:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 40px auto;
+            max-width: 1000px;
+            width: 90%;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            background-color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1010;
+            transition: background-color 0.3s ease;
+        }
+        
+        .close-button:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .modal-iframe {
+            width: 100%;
+            height: 80vh;
+            border: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Galería de Menús Digitales</h1>
+        <p class="subtitle">Explora nuestros diferentes diseños de menú digital. Haz clic en cualquier tarjeta para previsualizar el menú completo.</p>
+    </header>
+    
+    <div class="container">
+        <div class="gallery">
+            <!-- Menú 1: Minimalista Verde -->
+            <div class="menu-card" data-file="rest1.html">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Menú Minimalista Verde" class="menu-image">
+                <div class="menu-info">
+                    <h3 class="menu-title">Minimalista Verde</h3>
+                    <p class="menu-description">Diseño limpio y moderno con acentos verdes, perfecto para restaurantes con enfoque en ingredientes frescos y naturales.</p>
+                    <span class="menu-preview">Ver Menú</span>
+                </div>
+            </div>
+            
+            <!-- Menú 2: Industrial Rojo -->
+            <div class="menu-card" data-file="rest2.html">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Menú Industrial Rojo" class="menu-image">
+                <div class="menu-info">
+                    <h3 class="menu-title">Industrial Rojo</h3>
+                    <p class="menu-description">Estilo urbano con acentos rojos, ideal para restaurantes con decoración industrial o de tendencia moderna.</p>
+                    <span class="menu-preview">Ver Menú</span>
+                </div>
+            </div>
+            
+            <!-- Menú 3: Elegante Negro/Dorado -->
+            <div class="menu-card" data-file="rest3.html">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Menú Elegante Negro/Dorado" class="menu-image">
+                <div class="menu-info">
+                    <h3 class="menu-title">Elegante Negro/Dorado</h3>
+                    <p class="menu-description">Diseño sofisticado con combinación negro y dorado, perfecto para restaurantes gourmet y de alta cocina.</p>
+                    <span class="menu-preview">Ver Menú</span>
+                </div>
+            </div>
+            
+            <!-- Menú 4: Playero Azul -->
+            <div class="menu-card" data-file="rest4.html">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Menú Playero Azul" class="menu-image">
+                <div class="menu-info">
+                    <h3 class="menu-title">Playero Azul</h3>
+                    <p class="menu-description">Estilo costero con tonos azules, ideal para marisquerías y restaurantes con temática marina o de playa.</p>
+                    <span class="menu-preview">Ver Menú</span>
+                </div>
+            </div>
+            
+            <!-- Menú 5: Retro 70s -->
+            <div class="menu-card" data-file="rest5.html">
+                <img src="https://images.unsplash.com/photo-1606313564204-2d0c236b5c46?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Menú Retro 70s" class="menu-image">
+                <div class="menu-info">
+                    <h3 class="menu-title">Retro Años 70</h3>
+                    <p class="menu-description">Diseño inspirado en la década de 1970 con colores vibrantes y patrones geométricos, perfecto para lugares con ambiente retro.</p>
+                    <span class="menu-preview">Ver Menú</span>
+                </div>
+            </div>
+            
+            <!-- Menú 6: Rústico Marrón -->
+            <div class="menu-card" data-file="rest6.html">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Menú Rústico Marrón" class="menu-image">
+                <div class="menu-info">
+                    <h3 class="menu-title">Rústico Marrón</h3>
+                    <p class="menu-description">Estilo campestre con tonos marrones y texturas naturales, ideal para restaurantes rústicos o de comida casera.</p>
+                    <span class="menu-preview">Ver Menú</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para previsualización -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <iframe id="menuFrame" class="modal-iframe" src=""></iframe>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Nuestros Menús Digitales - Todos los derechos reservados</p>
+            <p>Selecciona cualquier diseño para previsualizar el menú completo</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('previewModal');
+            const menuFrame = document.getElementById('menuFrame');
+            const closeBtn = document.querySelector('.close-button');
+            const menuCards = document.querySelectorAll('.menu-card');
+            
+            // Abrir modal al hacer clic en una tarjeta de menú
+            menuCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const file = this.getAttribute('data-file');
+                    menuFrame.src = file;
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden'; // Prevenir scroll en el fondo
+                });
+            });
+            
+            // Cerrar modal
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+                menuFrame.src = '';
+                document.body.style.overflow = 'auto'; // Restaurar scroll
+            });
+            
+            // Cerrar modal al hacer clic fuera del contenido
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    menuFrame.src = '';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Cerrar modal con la tecla Escape
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && modal.style.display === 'block') {
+                    modal.style.display = 'none';
+                    menuFrame.src = '';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
